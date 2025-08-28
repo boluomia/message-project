@@ -1,20 +1,31 @@
 <template>
 	<div id="app">
-		<HelloWorld @click.native="handleClick" />
+		<!-- <HelloWorld @click.native="handleClick" /> -->
 		<!-- <HelloWorld @click="handleClick" /> -->
+		<RecycleScroller :items="items"></RecycleScroller>
 	</div>
 </template>
 
 <script>
-	import HelloWorld from "./components/HelloWorld.vue";
+	// import HelloWorld from "./components/HelloWorld.vue";
+	import RecycleScroller from '@/components/RecycleScroller/index.vue'
+	var items = [];
+	for (var i = 0; i < 10000; i++) {
+		items.push({
+			id: i + 1,
+			count: i + 1,
+		});
+	}
 	export default {
 		components: {
-			HelloWorld
+			// HelloWorld
+			RecycleScroller,
 		},
 		data() {
 			return {
-				windowHeight: window.innerHeight,
-				currentScale: (window.innerHeight / 1080).toFixed(4)
+				items
+				// windowHeight: window.innerHeight,
+				// currentScale: (window.innerHeight / 1080).toFixed(4)
 			}
 		},
 		mounted() {
@@ -31,7 +42,7 @@
 				// this.currentScale = (window.innerHeight / 1080).toFixed(4)
 			},
 			handleClick() {
-				console.log(1);
+				// console.log(1);
 			},
 		}
 	}
@@ -54,7 +65,7 @@
 	.content {
 		width: 100%;
 		height: 100%;
-		background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+		/* background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); */
 		color: white;
 		display: flex;
 		flex-direction: column;
